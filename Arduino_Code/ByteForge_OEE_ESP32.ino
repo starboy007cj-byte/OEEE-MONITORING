@@ -73,6 +73,7 @@ bool stableSensorState = HIGH;
 bool previousRawSensorState = HIGH;
 bool partCountArmed = true;
 bool buzzerIsOn = false;
+bool manualStateSelected = false;
 
 unsigned long partCount = 0;
 
@@ -168,18 +169,22 @@ bool buttonPressed(uint8_t pin) {
 void handleButtons() {
   if (buttonPressed(BUTTON_NO_PROBLEM)) {
     machineState = AUTO_RUNNING;
+    manualStateSelected = false;
     applyMachineState();
   } else if (buttonPressed(BUTTON_BREAKDOWN)) {
     machineState = LITTLE_BREAKDOWN;
+    manualStateSelected = true;
     buzzerIsOn = false;
     lastBeepChange = millis();
     noTone(BUZZER_PIN);
     applyMachineState();
   } else if (buttonPressed(BUTTON_MACHINE_BROKE)) {
     machineState = MACHINE_BROKE_DOWN;
+    manualStateSelected = true;
     applyMachineState();
   } else if (buttonPressed(BUTTON_PLANNED_BREAK)) {
     machineState = PLANNED_BREAK;
+    manualStateSelected = true;
     applyMachineState();
   }
 }
@@ -204,7 +209,8 @@ void updatePartCounter() {
         lastPartTime = now;
 
         // A new detected part returns automatic mode to running.
-        if (machineState == AUTO_RUNNING) {
+        if (!manualStateSelected) {
+          machineState = AUTO_RUNNING;
           setAllLedsOff();
           digitalWrite(GREEN_LED, HIGH);
           stopBuzzer();
@@ -219,7 +225,7 @@ void updatePartCounter() {
   }
 
   // Automatic idle/stall indication only applies in automatic mode.
-  if (machineState == AUTO_RUNNING && lastPartTime != 0) {
+  if (!manualStateSelected && lastPartTime != 0) {
     unsigned long elapsed = now - lastPartTime;
 
     if (elapsed >= RED_AFTER_MS) {
