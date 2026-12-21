@@ -48,7 +48,7 @@ The first subsequently detected part returns the indication to green.
 
 ## Repository Structure
 
-- `Arduino_Code/` — ESP32 firmware (to be added after the final working code is confirmed).
+- `Arduino_Code/` — ESP32 firmware, including `ByteForge_OEE_ESP32.ino`.
 - `Hardware_Components/` — component list and hardware notes.
 - `Circuit_Diagram/` — circuit diagram and wiring documentation.
 - `Documentation/` — project overview and report-related documentation.
@@ -56,11 +56,11 @@ The first subsequently detected part returns the indication to green.
 
 ## Future Scope
 
-Planned extensions include OEE calculation (Availability, Performance and Quality), slowdown warnings, operator event buttons, a local Wi-Fi dashboard, cloud monitoring, current sensing and monitoring multiple machines.
+The current prototype sketch includes part counting, automatic idle-time indication, OLED status display, and four operator buttons. Full OEE calculation (Availability, Performance and Quality) still needs planned production time, ideal cycle time, total production and reject-count inputs. Further extensions include a local Wi-Fi dashboard, cloud monitoring, current sensing and monitoring multiple machines.
 
 ## Current Status
 
-The prototype hardware has been assembled. The final verified ESP32 sketch will be added to `Arduino_Code/` when supplied and confirmed. The circuit diagram and prototype photographs will be added to their respective folders as repository assets.
+An initial ESP32 prototype sketch has been added at `Arduino_Code/ByteForge_OEE_ESP32.ino`. It is a starting implementation based on the documented pin assignments and operator-button behaviour; it has not been hardware-verified in this repository. Confirm the exact wiring and test each function before relying on it.
 
 ---
 **Team ByteForge**
